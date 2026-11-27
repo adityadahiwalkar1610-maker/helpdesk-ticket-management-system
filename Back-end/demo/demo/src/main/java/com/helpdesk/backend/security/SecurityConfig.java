@@ -50,10 +50,8 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                // Allow CORS preflight requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                // Public authentication and password reset APIs
                 .requestMatchers(
                     "/api/users/register",
                     "/api/users/login",
@@ -61,11 +59,9 @@ public class SecurityConfig {
                     "/api/users/reset-password"
                 ).permitAll()
 
-                // Only SUPPORT and ADMIN can update tickets through staff API
                 .requestMatchers("/api/tickets/*/staff")
                     .hasAnyRole("SUPPORT", "ADMIN")
 
-                // All other APIs require authentication
                 .anyRequest().authenticated()
             )
 
@@ -83,7 +79,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-            List.of("http://localhost:5174")
+            List.of(
+                "http://localhost:5174",
+                "https://helpdesk-ticket-management-system-zobf.onrender.com"
+            )
         );
 
         configuration.setAllowedMethods(
