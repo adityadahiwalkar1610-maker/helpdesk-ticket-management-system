@@ -18,3 +18,4 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
     // Find a particular ticket belonging to a particular user
     Optional<Ticket> findByIdAndUserId(Long id, Long userId);
 }
+

@@ -127,7 +127,7 @@ function Register() {
             <div className="auth-card">
 
                 <div className="auth-logo">
-                    <div className="logo-icon">H</div>
+                    <div className="logo-icon"></div>
                     <span>HelpDesk</span>
                 </div>
 

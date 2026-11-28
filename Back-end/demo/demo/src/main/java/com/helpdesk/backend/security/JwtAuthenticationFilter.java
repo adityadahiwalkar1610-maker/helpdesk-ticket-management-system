@@ -1,5 +1,6 @@
 //checks the token and identifies the logged-in user.
 
+
 package com.helpdesk.backend.security;
 
 // Checks the token and identifies the logged-in user.
@@ -32,12 +33,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.userDetailsService = userDetailsService;
     }
 
-    // Skip JWT authentication for public APIs
+    // Skip JWT authentication for public APIs and CORS preflight requests
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
 
         String path = request.getServletPath();
 
+        // Skip JWT authentication for OPTIONS requests
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            return true;
+        }
+
+        // Skip JWT authentication for public APIs
         return path.equals("/api/users/register")
                 || path.equals("/api/users/login")
                 || path.equals("/api/users/check-email")
