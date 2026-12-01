@@ -3,7 +3,7 @@
 
 package com.helpdesk.backend.security;
 
-// Checks the token and identifies the logged-in user.
+
 
 import java.io.IOException;
 

@@ -1,10 +1,10 @@
-
+//CustomUserDetailsService is a service class that tells Spring Security how to find a user in your database.
 package com.helpdesk.backend.security;
 
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.stereotype.Service;
+import org.springframework.security.core.userdetails.UserDetails;//Stores user authentication information.
+import org.springframework.security.core.userdetails.UserDetailsService;//	Interface used to load user details.
+import org.springframework.security.core.userdetails.UsernameNotFoundException;//Exception thrown when a user is not found.
+import org.springframework.stereotype.Service;//Marks this class as a Spring service component.
 
 import com.helpdesk.backend.entity.User;
 import com.helpdesk.backend.repository.UserRepository;
