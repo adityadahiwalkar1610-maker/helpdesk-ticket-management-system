@@ -558,7 +558,7 @@ Possible enhancements for future versions include:
 
 ## Author
 
-**Developed as a Full-Stack Web Development Project.**
+Aditya Dahiwalkar
 
 ### Project Summary
 
